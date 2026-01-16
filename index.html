@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Ancient-Inspired Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2c1810, #4a2c17, #1e1e2e);
+            color: #f5f5dc;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-attachment: fixed; /* Parallax effect */
+        }
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(44, 24, 16, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1.5rem 2rem;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #FFD700;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #FFD700;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 2rem;
+        }
+        nav a {
+            color: #f5f5dc;
+            text-decoration: none;
+            font-weight: 400;
+            font-family: 'Cinzel', serif;
+            transition: all 0.3s;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FFD700;
+            transition: width 0.3s;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        nav a:hover {
+            color: #FFD700;
+            transform: translateY(-2px);
+        }
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://via.placeholder.com/1920x1080/2c1810/FFD700?text=Ancient+Parallax+Background') no-repeat center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 80%;
+            height: 80%;
+            border: 3px solid #FFD700;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 2s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #2c1810;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
+        }
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.7);
+        }
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #FFD700, transparent);
+        }
+        .about, .skills, .projects, .timeline, .contact {
+            margin-bottom: 5rem;
+        }
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #FFD700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        .about p {
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(245, 245, 220, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #FFD700;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .skill {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.1));
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+        .skill::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .skill:hover::before {
+            opacity: 1;
+        }
+        .skill:hover {
+            transform: translateY(-15px) rotate(2deg);
+        }
+        .skill h3 {
+            font-family: 'Cinzel', serif;
+            color: #FFD700;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .project {
+            background: rgba(245, 245, 220, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.3s;
+            border: 1px solid #FFD700;
+            overflow: hidden;
+            position: relative;
+        }
+        .project::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        .project:hover::after {
+            left: 100%;
+        }
+        .project:hover {
+            transform: scale(1.05);
+        }
+        .project img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            transition: filter 0.3s;
+        }
+        .project:hover img {
+            filter: sepia(50%);
+        }
+        .timeline {
+            position: relative;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #FFD700;
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            width: 50%;
+            padding-left: 2rem;
+        }
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 0;
+            padding-right: 2rem;
+            text-align: right;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -10px;
+            width: 20px;
+            height: 20px;
+            background: #FFD700;
+            border-radius: 50%;
+            border: 3px solid #2c1810;
+        }
+        .timeline-item:nth-child(even)::before {
+            left: auto;
+            right: -10px;
+        }
+        .contact form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(245, 245, 220, 0.1);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 2px solid #FFD700;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #f5f5dc;
+            font-family: 'Poppins', sans-serif;
+        }
+        input::placeholder, textarea::placeholder {
+            color: #ccc;
+        }
+        button {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 10px;
+            color: #2c1810;
+            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+        }
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(44, 24, 16, 0.95);
+            border-top: 2px solid #FFD700;
+        }
+        footer p {
+            font-family: 'Cinzel', serif;
+            color: #FFD700;
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            nav ul {
+                flex-direction: column;
+            }
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 3rem;
+            }
+            .timeline-item:nth-child(even) {
+                left: 0;
+                padding-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Your Name</h1>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to My Ancient Portfolio</h1>
+            <p>Discover the timeless art of [Your Profession], where innovation meets classical elegance.</p>
+            <a href="#about" class="btn">Explore</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Me</h2>
+        <p>In the spirit of ancient artisans, I craft digital experiences with precision and passion. With [X years] in [Your Field], I blend modern technology with eternal design principles. My journey is one of continuous discovery, much like the explorers of old.</p>
+    </section>
+
+    <section id="skills" class="skills">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+            <div class="skill">
+                <h3>HTML & CSS</h3>
+                <p>Mastery in structuring and styling, akin to ancient architecture.</p>
+            </div>
+            <div class="skill">
+                <h3>JavaScript</h3>
+                <p>Enchanting interactivity, like spells from forgotten tomes.</p>
+            </div>
+            <div class="skill">
+                <h3>React</h3>
+                <p>Dynamic interfaces, evolving like ancient civilizations.</p>
+            </div>
+            <div class="skill">
+                <h3>Python</h3>
+                <p>Backend sorcery for robust foundations.</p>
+            </div>
+            <!-- Add more as needed -->
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+            <div class="project">
+                <img src="https://via.placeholder.com/400x250/FFD700/2c1810?text=Ancient+Project+1" alt="Project 1">
+                <h3>Project Title 1</h3>
+                <p>A relic of code: Built with HTML, CSS, JS for timeless functionality.</p>
+                <a href="#" class="btn">Behold</a>
+            </div>
+            <div class="project">
+                <img src="https://via.placeholder.com/400x250/FFD700/2c1810?text=Ancient+Project+2" alt="Project 2">
+                <h3>Project Title 2</h3>
+                <p>An artifact of innovation: React and Node.js in harmony.</p>
+                <a href="#" class="btn">Behold</a>
+            </div>
+            <!-- Add more -->
+        </div>
+    </section>
+
+    <section id="timeline" class="timeline">
+        <h2>My Journey</h2>
+        <div class="timeline-item">
+            <h3>Year 1: The Beginning</h3>
+            <p>Started my path in [Field], learning the basics like ancient scribes.</p>
+        </div>
+        <div class="timeline-item">
+            <h3>Year 3: Mastery</h3>
+            <p>Achieved proficiency, building projects that stand the test of time.</p>
+        </div>
+        <div class="timeline-item">
+            <h3>Year 5: Innovation</h3>
+            <p>Pioneered new techniques, echoing the ingenuity of ancient inventors.</p>
+        </div>
+        <!-- Add more timeline items -->
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact Me</h2>
+        <form action="#" method="post">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Scroll</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Your Name. Forged in the fires of creativity.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Typewriter effect for hero
+        const typewriter = (element, text, speed = 100) => {
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(timer);
+                }
+            }, speed);
+        };
+        const heroText = document.querySelector('.hero p');
+        heroText.innerHTML = '';
+        typewriter(heroText, 'Discover the timeless art of [Your Profession], where innovation meets classical elegance.', 50);
+
+        // Scroll-triggered animations (basic)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        document.querySelectorAll('section > *').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
